@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06163a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Tiefenrausch &amp; Höhenflug</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#050b1f;--card:rgba(14,30,66,.62);--tx:#e6f3ff;--mu:#8fb0cc;--ac:#4fd6c4;--ac2:rgba(79,214,196,.16);--ln:rgba(120,180,230,.24);--a:#ff8fb1;--b:#5fd0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(1.5px 1.5px at 18% 10%,#fff,transparent),radial-gradient(1px 1px at 72% 6%,#cfe8ff,transparent),radial-gradient(1.5px 1.5px at 44% 22%,#fff,transparent),radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1px 1px at 8% 34%,#fff,transparent),radial-gradient(ellipse at 85% 0%,rgba(110,60,190,.45),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(30,200,180,.25),transparent 60%),linear-gradient(#0a0626,#071a45 40%,#04323f 78%,#021a22) fixed;color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px;letter-spacing:.06em;text-shadow:0 0 14px rgba(79,214,196,.7)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:9px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;font:inherit}
+.tabs button.on{background:var(--ac);color:#04202a;border-color:var(--ac);box-shadow:0 0 14px rgba(79,214,196,.5)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:12px;backdrop-filter:blur(8px);box-shadow:0 0 26px rgba(79,214,196,.08)}
+.hint{color:var(--mu);font-size:13px;margin:0 0 8px}
+.q{font-size:18px;font-weight:600;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin-bottom:8px;border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;font:inherit}
+.opt.sel{border-color:var(--ac);background:var(--ac2)}
+.opt .n{display:inline-block;width:22px;height:22px;border-radius:11px;background:var(--ac);color:#04202a;text-align:center;font-size:13px;line-height:22px;margin-right:8px}
+textarea{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:10px;font:inherit;background:rgba(2,12,30,.6);color:var(--tx);min-height:64px}
+.go{background:var(--ac);color:#04202a;box-shadow:0 0 14px rgba(79,214,196,.35);border:0;border-radius:10px;padding:11px 16px;font:inherit;margin-top:8px}
+.go:disabled{opacity:.4}
+.ghost{background:none;color:var(--ac);border:1px solid var(--ac)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0}
+.bar i{display:block}
+.who{border-top:1px solid var(--ln);padding:8px 0;font-size:15px}
+.tag{display:inline-block;background:var(--ac2);border-radius:10px;padding:2px 9px;font-size:13px;margin:2px 4px 2px 0}
+.k{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.k span{width:110px}.k i{display:block;height:10px;background:var(--ac);border-radius:5px}
+</style></head><body><main>
+<h1>🌌 Tiefenrausch &amp; Höhenflug</h1>
+<p class="hint" style="margin-top:-6px">Gemeinsam tief tauchen und hoch hinaus: ein Gedanke pro Zug.</p>
+<div class="tabs"><button id="t_d">Dilemma</button><button id="t_r">Werte</button><button id="t_k">📡 Sonar</button></div>
+<div id="v"></div>
+</main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwSPMzR7ux7tVuoNNzz7cdYiSVFymLvDj23B2aNeSWGv7nGIB9Suv_1_-ORZGy65m-zLg/exec";let KEY=localStorage.getItem("tr_key")||"";
+const TAGS={ehrlichkeit:"Ehrlichkeit",loyalität:"Loyalität",mut:"Mut",sicherheit:"Sicherheit",freiheit:"Freiheit",gemeinschaft:"Gemeinschaft",neugier:"Neugier",erfolg:"Erfolg",frieden:"Frieden",humor:"Humor"};
+const Q=[
+{id:"d1",s:1,t:"Du kannst nie wieder Kaffee trinken – oder du musst jeden Morgen kalt duschen.",a:"Nie wieder Kaffee",b:"Jeden Morgen kalt duschen",ta:"sicherheit",tb:"mut"},
+{id:"d2",s:1,t:"Du darfst nur noch in Reimen sprechen – oder du musst alles singen.",a:"Nur noch Reime",b:"Alles singen",ta:"humor",tb:"mut"},
+{id:"d3",s:1,t:"Du verstehst Tiere, aber alle sind unhöflich – oder du hörst Pflanzen, aber sie jammern ständig.",a:"Unhöfliche Tiere",b:"Jammernde Pflanzen",ta:"neugier",tb:"frieden"},
+{id:"d4",s:1,t:"Du hast jeden Tag zwei Stunden mehr, die niemand sonst bemerkt – oder eine Woche im Jahr frei, die alle mit dir teilen.",a:"2 Stunden täglich, nur für mich",b:"Eine Woche für alle",ta:"freiheit",tb:"gemeinschaft"},
+{id:"d5",s:2,t:"Dein bester Freund hat bei einer Bewerbung geschummelt und den Job bekommen, den auch du wolltest. Sagst du es ihm?",a:"Ich spreche es an",b:"Ich schweige",ta:"ehrlichkeit",tb:"loyalität"},
+{id:"d6",s:2,t:"Du findest einen Umschlag mit 5.000 € und einem Namen, aber ohne Adresse. Die Suche würde Wochen kosten.",a:"Ich suche den Besitzer",b:"Ich behalte das Geld",ta:"ehrlichkeit",tb:"sicherheit"},
+{id:"d7",s:2,t:"Jemand lästert vor dir über eine Person, die du magst. Das Eingreifen wird peinlich.",a:"Ich greife ein",b:"Ich lasse es",ta:"mut",tb:"frieden"},
+{id:"d8",s:2,t:"Du darfst eine Lüge erzählen, die nie herauskommt. Würdest du es tun?",a:"Ja, wenn sie hilft",b:"Nein, nie",ta:"sicherheit",tb:"ehrlichkeit"},
+{id:"d9",s:3,t:"Du kannst eine Entscheidung deiner Vergangenheit ändern – oder einen Blick in deine Zukunft werfen.",a:"Vergangenheit ändern",b:"Zukunft sehen",ta:"freiheit",tb:"neugier"},
+{id:"d10",s:3,t:"Die Menschen in deinem Leben dürfen ihre ehrliche, ungefilterte Meinung über dich hören.",a:"Ja, alles raus",b:"Lieber nicht",ta:"ehrlichkeit",tb:"frieden"},
+{id:"d11",s:3,t:"Ein Leben mit ständiger Sicherheit, aber ohne große Überraschungen – oder voller Abenteuer und Unsicherheit.",a:"Sicherheit",b:"Abenteuer",ta:"sicherheit",tb:"neugier"},
+{id:"d12",s:3,t:"Lieber von allen gemocht – oder von wenigen wirklich verstanden werden?",a:"Von allen gemocht",b:"Von wenigen verstanden",ta:"gemeinschaft",tb:"ehrlichkeit"}];
+const R=[
+{id:"r1",m:"Was zählt in 10 Jahren am meisten?",i:[["Freiheit","freiheit"],["Sicherheit","sicherheit"],["Zeit mit Menschen","gemeinschaft"],["Erfolg","erfolg"]]},
+{id:"r2",m:"Was braucht eine gute Freundschaft?",i:[["Ehrlichkeit","ehrlichkeit"],["Frieden","frieden"],["Mut","mut"],["Loyalität","loyalität"]]},
+{id:"r3",m:"Was macht einen guten Alltag aus?",i:[["Neugier","neugier"],["Ruhe","frieden"],["Humor","humor"],["Ordnung","sicherheit"]]},
+{id:"r4",m:"Wofür würdest du Dinge riskieren?",i:[["Freiheit","freiheit"],["Erfolg","erfolg"],["Mut","mut"],["Loyalität","loyalität"]]}];
+let db=null,uid="lokal",ans=[],cus=[],crs=[],cur=null,mode="d",pick=[],names={},user=null,msg="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TG={e:"ehrlichkeit",l:"loyalität",m:"mut",s:"sicherheit",f:"freiheit",g:"gemeinschaft",n:"neugier",x:"erfolg",p:"frieden",h:"humor"};
+const Q2=[
+[1,"Du darfst nur noch Suppe essen – oder nur noch Dinge, die man mit den Händen isst.","Nur Suppe","Nur Fingerfood","s","f"],
+[1,"Du kannst fliegen, aber nur in Schrittgeschwindigkeit – oder unsichtbar werden, aber nur, wenn niemand hinschaut.","Langsam fliegen","Unsichtbar, wenn keiner guckt","f","h"],
+[1,"Du weißt immer das Wetter der nächsten Woche, aber niemand glaubt dir – oder du löst jedes Rätsel, aber nur nachts.","Wetter-Orakel","Nacht-Rätselkönig","n","x"],
+[1,"Dein Zimmer ist doppelt so groß, aber ohne Fenster – oder halb so groß, mit Blick aufs Meer.","Groß ohne Fenster","Klein mit Meerblick","s","f"],
+[1,"Du musst nie wieder Schlange stehen – oder nie wieder etwas suchen.","Nie mehr Schlange","Nie mehr suchen","f","s"],
+[1,"Du vergibst jedem Menschen, den du triffst, einen Spitznamen, der für immer bleibt – oder du bekommst von jedem einen.","Ich vergebe Spitznamen","Ich bekomme sie","h","g"],
+[1,"Du spielst jedes Instrument, aber nur ganz leise – oder eins, aber laut und falsch.","Alle leise","Eins laut und falsch","p","m"],
+[1,"Eine Woche im Urwald ohne Handy – oder eine Woche nur mit Handy in einem schalldichten Raum.","Urwald ohne Handy","Handy im Schweigeraum","n","p"],
+[1,"Du sprichst jede Sprache der Welt, aber niemand versteht dich – oder du sprichst nur eine, die alle verstehen.","Alle Sprachen, keiner versteht mich","Eine Sprache für alle","n","g"],
+[1,"Dein Lieblingsessen schmeckt jeden Tag anders – oder immer gleich perfekt.","Jeden Tag anders","Immer gleich perfekt","n","s"],
+[1,"Du hast einen Alleskönner in der Tasche, der ständig kommentiert – oder einen stummen, der nur halb so viel kann.","Kommentierender Alleskönner","Stummer Halbkönner","h","p"],
+[1,"Du darfst einmal im Jahr die Zeit anhalten – oder einmal im Jahr zurückspulen.","Zeit anhalten","Zurückspulen","f","s"],
+[1,"Du wirst als Tier wiedergeboren und darfst es dir aussuchen – oder du bekommst ein Zufallstier mit Superkraft.","Tier selbst wählen","Zufallstier mit Superkraft","s","m"],
+[1,"Die Hälfte deines Lebens auf Reisen, die andere Hälfte zu Hause – oder immer am selben Ort, aber mit Traumjob.","Halb Reise, halb Zuhause","Traumjob am festen Ort","f","x"],
+[1,"Du erkennst immer, wenn jemand flunkert – oder jeder glaubt dir immer.","Flunkern erkennen","Immer geglaubt werden","e","x"],
+[1,"Ein Jahr lang jeden Tag Pizza – oder ein Jahr lang jeden Tag ein Überraschungsessen.","Täglich Pizza","Täglich Überraschung","s","n"],
+[1,"Einen Tag lang berühmt sein – oder eine Fliege an der Wand bei einem berühmten Gespräch.","Berühmt für einen Tag","Fliege an der Wand","x","n"],
+[1,"Dein Schatten hat eine eigene Meinung – oder dein Spiegelbild grinst manchmal ohne dich.","Meinungsstarker Schatten","Grinsender Spiegel","e","h"],
+[1,"Zwei Wochen Urlaub, aber du musst ohne Plan los – oder vier Tage mit perfektem Plan.","Ohne Plan","Perfekter Plan","f","s"],
+[1,"Du darfst ein Wort aus der Sprache streichen – oder ein neues erfinden, das alle benutzen.","Wort streichen","Wort erfinden","p","h"],
+[2,"Ein Fremder bekommt zu viel Wechselgeld und ist schon weg. Rennst du ihm hinterher?","Hinterherrennen","Weiterlaufen","e","s"],
+[2,"Deine Freundin hat ein Geheimnis, das ihr Partner wissen sollte. Sagst du es?","Ich spreche es an","Ich schweige","e","l"],
+[2,"Du kannst jemandem helfen, musst dafür aber etwas Wichtiges aufgeben. Tust du es?","Ich helfe","Ich behalte mein Wichtiges","g","s"],
+[2,"Ein Kollege bekommt Lob für deine Idee. Meldest du dich, auch wenn es unangenehm wird?","Ich melde mich","Ich lasse es","m","p"],
+[2,"Du erfährst, dass ein Produkt, das du liebst, unter schlechten Bedingungen entsteht. Verzichtest du?","Ich verzichte","Ich nutze es weiter","e","s"],
+[2,"Du darfst eine Regel brechen, wenn jemand dadurch glücklich wird, ein anderer aber leicht verärgert. Brichst du sie?","Brechen","Einhalten","g","s"],
+[2,"Dein Freund bittet dich, bei einer kleinen Lüge mitzumachen. Machst du mit?","Ich helfe","Ich sage nein","l","e"],
+[2,"Du könntest einen Streit gewinnen, aber nur, indem du jemanden bloßstellst. Tust du es?","Gewinnen","Lieber verlieren","x","p"],
+[2,"Du bekommst eine Beförderung, dein bester Kollege verliert dadurch seinen Wunschposten. Greifst du zu?","Zugreifen","Verzichten","x","l"],
+[2,"Jemand bittet dich um Geld, du ahnst, dass es nicht zurückkommt. Gibst du es?","Ich gebe","Ich lehne ab","g","s"],
+[2,"Du siehst ein Kind allein im Supermarkt weinen, alle gehen vorbei. Sprichst du es an?","Ich spreche es an","Ich hole Personal","m","s"],
+[2,"Du darfst deinen Lebenslauf einmal beschönigen, ohne dass es jemand merkt. Tust du es?","Ja, einmal","Nein","x","e"],
+[2,"Du wirst für eine Gruppenarbeit gelobt, in der du wenig getan hast. Sagst du es?","Ich sage es","Ich nehme das Lob","e","x"],
+[2,"Ein Freund steckt Herzblut in eine Idee, die du für schlecht hältst. Sagst du deine Meinung?","Ehrlich sagen","Ermutigen","e","l"],
+[2,"Zwei Menschen streiten, es geht dich nichts an. Mischst du dich ein?","Einmischen","Raushalten","g","p"],
+[2,"Du darfst ein Geheimnis verraten, das jemandem hilft, aber dein Wort bricht. Tust du es?","Verraten","Wort halten","g","l"],
+[2,"Dir fällt ein Fehler auf, den nur du bemerkt hast. Gibst du ihn zu?","Zugeben","Schweigen","e","s"],
+[2,"Du machst ein Schnäppchen, das dem Verkäufer weh tut. Nimmst du es?","Zuschlagen","Fairen Preis zahlen","x","e"],
+[2,"Jemand Neues im Team wird ausgegrenzt. Setzt du dich dazu, auch wenn du dann außen stehst?","Dazusetzen","Abwarten","m","s"],
+[2,"Du darfst einmal für eine Gruppe entscheiden, ohne sie zu fragen. Tust du es?","Ich entscheide","Ich frage alle","x","g"],
+[3,"Du schaltest einen Tag lang alle deine Ängste aus – oder alle Sorgen deiner Liebsten.","Meine Ängste aus","Ihre Sorgen weg","m","l"],
+[3,"Du kannst schmerzhafte Erinnerungen löschen, mitsamt der Lektion darin. Tust du es?","Löschen","Behalten","s","m"],
+[3,"Ein Leben voller Gewissheit, aber ohne Überraschungen – oder voller Zweifel, aber voller Entdeckungen?","Gewissheit","Zweifel und Entdeckungen","s","n"],
+[3,"Eine Fähigkeit perfekt beherrschen – oder alles nur halbwegs.","Eine perfekt","Alles halbwegs","x","n"],
+[3,"Du sprichst mit deinem jüngeren Ich – oder mit deinem älteren.","Jüngeres Ich","Älteres Ich","e","n"],
+[3,"Wenige tiefe Freundschaften pflegen – oder viele leichte?","Wenige tiefe","Viele leichte","l","g"],
+[3,"Du begegnest nur Menschen, die dir ähnlich sind – oder nur solchen, die ganz anders denken.","Ähnliche","Ganz andere","p","n"],
+[3,"Du bekommst einen Brief von dir selbst aus 20 Jahren. Liest du ihn sofort oder erst an dem Tag?","Sofort lesen","Warten","n","p"],
+[3,"Du legst für immer eine schöne Unwahrheit über dich fest – oder eine unbequeme Wahrheit.","Schöne Unwahrheit","Unbequeme Wahrheit","x","e"],
+[3,"Lieber Sinn im Leben haben, aber selten glücklich sein – oder oft glücklich, aber ohne großes Ziel?","Sinn","Glück","x","p"],
+[3,"Würdest du ein Geheimnis kennen wollen, das dein Weltbild erschüttert?","Ja, wissen","Nein, lieber nicht","n","s"],
+[3,"Du verzeihst einmal jemandem ganz, der es nicht verdient hat – oder bittest einmal um Verzeihung, ohne es zu müssen.","Verzeihen","Um Verzeihung bitten","p","e"],
+[3,"Du behältst alle Fotos deines Lebens – oder alle Briefe und Nachrichten.","Fotos","Briefe und Nachrichten","g","e"],
+[3,"Nie wieder allein sein – oder nie wieder jemanden brauchen.","Nie allein","Niemanden brauchen","g","f"],
+[3,"Deinen Werten treu bleiben und anecken – oder angepasst sein und dazugehören?","Anecken","Dazugehören","e","g"],
+[3,"Deine Zukunft ist festgelegt, aber du bist glücklich – oder offen, aber unsicher.","Festgelegt und glücklich","Offen und unsicher","s","f"],
+[3,"Du holst eine Sache nach, die du bereust – oder wagst einmalig, was du dich nie getraut hast.","Nachholen","Einmal wagen","e","m"],
+[3,"Du hilfst anderen, auch wenn niemand je davon erfährt – oder nur, wenn es gesehen wird?","Heimlich helfen","Sichtbar helfen","g","x"],
+[3,"Lieber viel verändern, aber wenig erleben – oder viel erleben, aber wenig verändern?","Verändern","Erleben","x","n"],
+[3,"Du darfst dein Leben lang nur noch eine Frage stellen: an dich selbst oder an die Welt?","An mich","An die Welt","e","n"]
+].map((x,i)=>({id:"e"+i,s:x[0],t:x[1],a:x[2],b:x[3],ta:TG[x[4]],tb:TG[x[5]]}));
+const R2=[
+["Was macht einen guten Urlaub aus?",["Ruhe","p"],["Entdecken","n"],["Menschen","g"],["Freiheit","f"]],
+["Wofür würdest du Zeit opfern?",["Familie","l"],["Karriere","x"],["Hobbys","n"],["Schlaf","p"]],
+["Was braucht ein gutes Team?",["Vertrauen","l"],["Humor","h"],["Ehrgeiz","x"],["Klarheit","e"]],
+["Was ist beim Entscheiden am wichtigsten?",["Bauchgefühl","m"],["Fakten","e"],["Rat der anderen","g"],["Zeit","s"]],
+["Woran merkst du, dass es dir gut geht?",["Ruhe","p"],["Lachen","h"],["Energie","m"],["Sicherheit","s"]],
+["Was würdest du in einer Freundschaft nie opfern?",["Ehrlichkeit","e"],["Spaß","h"],["Nähe","g"],["Freiraum","f"]],
+["Was sollte man Kindern unbedingt mitgeben?",["Neugier","n"],["Mut","m"],["Mitgefühl","g"],["Ehrlichkeit","e"]],
+["Worauf bist du am meisten stolz?",["Erfolge","x"],["Durchhalten","m"],["Zusammenhalt","l"],["Echtsein","e"]],
+["Wovon träumst du an einem freien Tag?",["Abenteuer","n"],["Stille","p"],["Gesellschaft","g"],["Nichtstun","f"]],
+["Was braucht ein gutes Zuhause?",["Geborgenheit","g"],["Freiheit","f"],["Lachen","h"],["Ordnung","s"]],
+["Was ist in einem Streit am wichtigsten?",["Recht haben","x"],["Frieden","p"],["Ehrlichkeit","e"],["Zusammenhalt","l"]],
+["Was würdest du in einem Jahr ohne Verpflichtungen tun?",["Reisen","f"],["Lernen","n"],["Helfen","g"],["Ruhe finden","p"]]
+].map((x,i)=>({id:"er"+i,m:x[0],i:x.slice(1).map(y=>[y[0],TG[y[1]]])}));
+
+const allD=()=>Q.concat(Q2,cus);const allR=()=>R.concat(R2,crs);
+const mine=()=>ans.filter(a=>a.uid===uid);
+function tend(u){u=u||uid;const c={};const D=allD();
+ ans.filter(a=>a.uid===u).forEach(a=>{if(a.kind==="d"){const q=D.find(x=>x.id===a.qid);if(q){const t=a.c==="a"?q.ta:q.tb;if(t)c[t]=(c[t]||0)+1}}
+  else if(Array.isArray(a.c)){const r=allR().find(x=>x.id===a.qid);if(r)a.c.forEach((n,k)=>{const t=r.i[n][1];c[t]=(c[t]||0)+[3,2,1,0][k]*.5})}});
+ return Object.entries(c).sort((x,y)=>y[1]-x[1])}
+function nextD(){const done=new Set(mine().map(a=>a.qid)),tt=tend().slice(0,2).map(x=>x[0]),
+ target=Math.min(3,1+Math.floor(mine().filter(a=>a.kind==="d").length/4));let best=null,bs=-9,why="";
+ allD().filter(q=>!done.has(q.id)).forEach(q=>{const o=ans.filter(a=>a.qid===q.id&&a.uid!==uid);
+  const hit=tt.find(t=>t===q.ta||t===q.tb);let sc=-Math.abs(q.s-target)*3+(hit?2:0)+(o.length?1.5:0)+((new Set(o.map(a=>a.c))).size>1?1:0)+Math.random()*.5;
+  if(sc>bs){bs=sc;best=q;why=hit?"Sonar piept bei: "+TAGS[hit]:(o.length?"Andere haben schon geantwortet":"Neue Stufe")}});
+ return best?{q:best,why}:null}
+function nextR(){const done=new Set(mine().map(a=>a.qid)),top=(tend()[0]||[])[0];let best=null,bs=-9;
+ allR().filter(r=>!done.has(r.id)).forEach(r=>{const sc=(r.i.some(i=>i[1]===top)?2:0)+Math.random();if(sc>bs){bs=sc;best=r}});return best}
+function render(){["d","r","k"].forEach(k=>$("#t_"+k).className=mode===k?"on":"");
+ const v=$("#v");if(mode==="k")return sonar(v);
+ const nx=mode==="d"?nextD():nextR();
+ if(cur&&cur.kind!==mode)cur=null;
+ if(!cur&&nx){cur=mode==="d"?{kind:"d",q:nx.q,why:nx.why}:{kind:"r",q:nx,why:"Sonar piept: passt zu dir"};pick=[]}
+ if(!cur){v.innerHTML='<div class="card">Du hast alles beantwortet. 🎉'+'<br><button class="go" id="gen">✨ '+(mode==="d"?"Neues Dilemma":"Neue Werte-Sets")+' erzeugen</button>'+'<p class="hint">'+esc(msg)+'</p></div>';wireGen();return}
+ const q=cur.q,mineA=ans.find(a=>a.qid===q.id&&a.uid===uid);
+ let h='<div class="card"><p class="hint">'+esc(cur.why)+(cur.kind==="d"?" · Stufe "+q.s:"")+'</p>';
+ if(cur.kind==="d"){h+='<p class="q">'+esc(q.t)+'</p>';
+  if(!mineA){h+=['a','b'].map(k=>'<button class="opt'+(pick[0]===k?" sel":"")+'" data-k="'+k+'">'+esc(q[k])+'</button>').join("")+'<textarea id="why" placeholder="Warum? (ein Satz reicht)"></textarea><button class="go" id="ok" '+(pick[0]?"":"disabled")+'>Antworten</button>'}}
+ else{h+='<p class="q">'+esc(q.m)+'</p><p class="hint">Tippe in deiner Reihenfolge: wichtigstes zuerst.</p>';
+  if(!mineA)h+=q.i.map((it,n)=>'<button class="opt'+(pick.includes(n)?" sel":"")+'" data-n="'+n+'">'+(pick.includes(n)?'<span class="n">'+(pick.indexOf(n)+1)+'</span>':"")+esc(it[0])+'</button>').join("")+'<button class="go ghost" id="rs">Zurücksetzen</button> <button class="go" id="ok" '+(pick.length===4?"":"disabled")+'>Abgeben</button>'}
+ h+='</div>';if(mineA)h+=reveal(q,cur.kind)+'<button class="go" id="nx">Nächste Frage →</button>';
+ if(!mineA&&!ans.some(a=>a.qid===q.id&&a.uid!==uid))h+='<p class="hint">Noch hat niemand geantwortet – du eröffnest die Runde.</p>';
+ v.innerHTML=h;
+ v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(cur.kind==="d")pick=[b.dataset.k];else{const n=+b.dataset.n;if(!pick.includes(n))pick.push(n)}render()});
+ const ok=$("#ok");if(ok)ok.onclick=submit;const rs=$("#rs");if(rs)rs.onclick=()=>{pick=[];render()};
+ const nb=$("#nx");if(nb)nb.onclick=()=>{cur=null;render();if(mode==="d"&&allD().filter(q=>!mine().some(a=>a.qid===q.id)).length<4)gen(true);if(mode==="r"&&allR().filter(r=>!mine().some(a=>a.qid===r.id)).length<2)genR(true)};wireGen()}
+function reveal(q,kind){const o=ans.filter(a=>a.qid===q.id);let h='<div class="card"><p class="hint">Alle Antworten</p>';
+ if(kind==="d"){const na=o.filter(a=>a.c==="a").length,nb=o.length-na;
+  h+='<div>'+esc(q.a)+': <b>'+na+'</b> · '+esc(q.b)+': <b>'+nb+'</b></div><div class="bar"><i style="flex:'+na+';background:var(--a)"></i><i style="flex:'+nb+';background:var(--b)"></i></div>'}
+ o.forEach(a=>{h+='<div class="who" data-u="'+esc(a.uid)+'"><b class="nm">…</b> '+(kind==="d"?'→ '+esc(a.c==="a"?q.a:q.b)+(a.why?'<br><span class="hint">„'+esc(a.why)+'“</span>':""):'<br>'+a.c.map((n,k)=>(k+1)+'. '+esc(q.i[n][0])).join(" · "))+'</div>'});
+ resolve(o.map(a=>a.uid));return h+'</div>'}
+async function resolve(ids){document.querySelectorAll(".who").forEach(e=>{const u=e.dataset.u,n=e.querySelector(".nm");if(n)n.textContent=u===uid?"Du":u})}
+function submit(){const q=cur.q,d={uid,qid:q.id,kind:cur.kind,ts:Date.now(),c:cur.kind==="d"?pick[0]:pick.slice()};
+ if(cur.kind==="d")d.why=($("#why").value||"").slice(0,300);
+ if(db)db.collection("answers").doc(q.id+"_"+uid).set(d).catch(()=>{});else{ans.push(d);render()}}
+function kompass(v){const t=tend(),mx=t.length?t[0][1]:1;
+ v.innerHTML='<div class="card"><p class="hint">Dein Kompass – wächst mit deinen Antworten und steuert, welche Fragen du bekommst.</p>'+(t.length?t.map(x=>'<div class="k"><span>'+TAGS[x[0]]+'</span><i style="width:'+Math.round(x[1]/mx*180)+'px"></i></div>').join(""):"Noch leer – beantworte ein paar Fragen.")+'</div><div class="card"><p class="hint">Gespielt</p>'+mine().length+' Antworten von dir · '+new Set(ans.map(a=>a.uid)).size+' Mitspielende insgesamt<br><button class="go ghost" id="gen">✨ Neues Dilemma erzeugen</button><p class="hint">'+esc(msg)+'</p></div>';wireGen()}
+const SP={ehrlichkeit:["🐡","Anglerfisch","leuchtet unverblümt in die Dunkelheit"],loyalität:["🐙","Krake mit acht Rettungsleinen","lässt niemanden aus der Crew zurück"],mut:["🚀","Raketenqualle","drückt erst den Knopf und liest dann die Anleitung"],sicherheit:["🐢","Schildkröten-Astronaut","hat den Anzug dreimal geprüft"],freiheit:["☄️","Freischwebender Komet","fliegt, wohin er will"],gemeinschaft:["🐬","Delfin-Funkstation","ruft die ganze Crew zusammen"],neugier:["🦑","Teleskop-Tintenfisch","muss in jede Höhle schauen"],erfolg:["🌟","Supernova mit Ziel","brennt hell auf ein Ziel zu"],frieden:["🪼","Zen-Qualle","schwebt mit der Strömung und bleibt gelassen"],humor:["🐠","Clownfisch in der Schwerelosigkeit","bringt sogar den Mond zum Lachen"]};
+function sonar(v){const t=tend(),top=t[0];let h='<div class="card"><p class="hint">Kein Test, nur Quatsch mit Sonar: Deine Antworten lassen etwas aus der Tiefe auftauchen. Es wechselt, wenn du dich änderst.</p>';
+ if(!top)h+='Noch nichts auf dem Radar. Beantworte ein paar Fragen und lass es piepen. 📡';
+ else{const s=SP[top[0]],b=t[1]?SP[t[1][0]]:null;h+='<div style="font-size:54px;text-align:center">'+s[0]+'</div><p class="q" style="text-align:center">'+s[1]+'</p><p style="text-align:center;margin:0">…'+s[2]+'.</p>'+(b?'<p class="hint" style="text-align:center">Beifang im Netz: '+b[0]+' '+b[1]+'</p>':"")}
+ h+='</div>';const us=[...new Set(ans.map(a=>a.uid))].filter(u=>tend(u).length);
+ h+='<div class="card"><p class="hint">Die Crew an Bord</p>'+(us.length?us.map(u=>{const s=SP[tend(u)[0][0]];return '<div class="who" data-u="'+esc(u)+'"><b class="nm">…</b> '+s[0]+' '+s[1]+'</div>'}).join(""):"Noch niemand an Bord.")+'<button class="go ghost" id="gen">✨ Neues Dilemma erzeugen</button><p class="hint">'+esc(msg)+'</p></div>';
+ v.innerHTML=h;resolve(us);wireGen();wireReset()}
+let rsArm=false;
+function wireReset(){const v=$("#v"),d=document.createElement("div");d.className="card";
+ d.innerHTML='<p class="hint">Zurück an den Anfang: löscht nur deine eigenen Antworten und dein Sonar-Wesen. Die Antworten der anderen und der Fragenpool bleiben.</p><button class="go ghost" id="rst">'+(rsArm?"Wirklich alles zurücksetzen? Nochmal tippen":"🔄 Alles zurücksetzen")+'</button>';
+ d.innerHTML+='<p class="hint">Du spielst als <b>'+esc(uid)+'</b>. <a href="#" id="chn" style="color:var(--ac)">Namen ändern</a></p>';v.appendChild(d);$("#chn").onclick=e=>{e.preventDefault();const n=(prompt("Neuer Name?",uid)||"").trim().slice(0,20);if(n&&n!==uid){localStorage.setItem("tr_name",n);location.reload()}};$("#rst").onclick=async()=>{if(!rsArm){rsArm=true;setTimeout(()=>{rsArm=false;if(mode==="k")render()},5000);return render()}
+  rsArm=false;const ms=mine();
+  if(db){await Promise.all(ms.map(a=>db.collection("answers").doc(a.qid+"_"+uid).delete().catch(()=>{})))}else ans=ans.filter(a=>a.uid!==uid);
+  cur=null;pick=[];msg="Alles zurückgesetzt. Neue Reise, neues Wesen.";render()}}
+function wireGen(){const g=$("#gen");if(g)g.onclick=()=>mode==="r"?genR():gen()}
+async function gen(auto){const g=$("#gen");let sample=null;try{sample=await claude.use("sample")}catch(e){}
+ if(!sample){msg="Das Erzeugen ist hier nicht verfügbar.";return render()}
+ if(window._gb)return;window._gb=1;if(g){g.disabled=true;g.textContent="Denke nach …"}
+ const tt=tend().slice(0,3).map(x=>TAGS[x[0]]).join(", ")||"gemischt";
+ const ex=allD().slice(-25).map(q=>q.t).join(" | ");
+ try{const rs=await sample.json("Erfinde 5 neue, unterschiedliche Dilemmata auf Deutsch für ein Freundes-Spiel (Stufe 1 spinnert, 2 moralisch, 3 persönlich und tief gemischt). Es soll zu den Werten dieser Person passen oder sie sanft herausfordern: "+tt+". Es darf keins dieser Dilemmata wiederholen: "+ex+". Antworte nur mit einem JSON-Array aus 5 Objekten der Form {\"t\":\"Frage\",\"a\":\"Option A (max 6 Wörter)\",\"b\":\"Option B (max 6 Wörter)\",\"ta\":\"Tag\",\"tb\":\"Tag\",\"s\":1, 2 oder 3}. Tags nur aus: "+Object.keys(TAGS).join(", ")+".");
+  for(const [k,r] of (Array.isArray(rs)?rs:[rs]).slice(0,5).entries()){const q={id:"c"+Date.now()+k,s:[1,2].includes(r.s)?r.s:3,t:String(r.t).slice(0,300),a:String(r.a).slice(0,60),b:String(r.b).slice(0,60),ta:TAGS[r.ta]?r.ta:"",tb:TAGS[r.tb]?r.tb:""};
+  if(db)await db.collection("custom").doc(q.id).set(q);else cus.push(q)}
+  msg="Neue Dilemmata sind im Pool.";if(!auto){cur=null;mode="d"}}catch(e){msg="Das hat gerade nicht geklappt."}window._gb=0;render()}
+async function genR(auto){let sample=null;try{sample=await claude.use("sample")}catch(e){}
+ if(!sample){msg="Das Erzeugen ist hier nicht verfügbar.";return render()}
+ if(window._gb)return;window._gb=1;const g=$("#gen");if(g){g.disabled=true;g.textContent="Denke nach …"}
+ const tt=tend().slice(0,3).map(x=>TAGS[x[0]]).join(", ")||"gemischt",ex=allR().slice(-12).map(r=>r.m).join(" | ");
+ try{const rs=await sample.json("Erfinde 4 neue Werte-Ranking-Sets auf Deutsch für ein Freundes-Spiel. Jedes Set hat ein Motto als Frage (z. B. 'Was braucht eine gute Freundschaft?') und genau 4 Begriffe (je 1–3 Wörter), die man in eine Reihenfolge bringt. Passend zu oder herausfordernd für diese Werte: "+tt+". Keine Wiederholung dieser Mottos: "+ex+". Antworte nur mit einem JSON-Array aus 4 Objekten: {\"m\":\"Motto\",\"i\":[[\"Begriff\",\"Tag\"],[\"Begriff\",\"Tag\"],[\"Begriff\",\"Tag\"],[\"Begriff\",\"Tag\"]]}. Tags nur aus: "+Object.keys(TAGS).join(", ")+".");
+  for(const [k,r] of (Array.isArray(rs)?rs:[rs]).slice(0,4).entries()){if(!r||!Array.isArray(r.i)||r.i.length!==4)continue;
+   const q={id:"cr"+Date.now()+k,m:String(r.m).slice(0,120),i:r.i.map(x=>[String(x[0]).slice(0,30),TAGS[x[1]]?x[1]:"mut"])};
+   if(db)await db.collection("customR").doc(q.id).set(q);else crs.push(q)}
+  msg="Neue Werte-Sets sind im Pool.";if(!auto)cur=null}catch(e){msg="Das hat gerade nicht geklappt."}window._gb=0;render()}
+$("#t_d").onclick=()=>{mode="d";render()};$("#t_r").onclick=()=>{mode="r";render()};$("#t_k").onclick=()=>{mode="k";render()};
+render();
+const SYNC=API.indexOf("https://")===0;
+function store(col,id,d){const key=a=>col==="answers"?a.qid+"_"+a.uid:a.id;const f=x=>key(x)!==id;
+ if(col==="answers")ans=ans.filter(f);else if(col==="custom")cus=cus.filter(f);else crs=crs.filter(f);
+ if(d){if(col==="answers")ans.push(d);else if(col==="custom")cus.push(d);else crs.push(d)}last="";render()}
+function post(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:KEY},o))}).then(r=>r.json())}
+let last="";
+async function pull(){try{const r=await fetch(API+"?key="+encodeURIComponent(KEY)).then(x=>x.json());if(r.error==="key"){localStorage.removeItem("tr_key");location.reload();return}if(r.error||!r.answers)return;const t=JSON.stringify(r);if(t===last)return;
+ const a=document.activeElement;if(a&&a.tagName==="TEXTAREA"&&a.value)return;last=t;ans=r.answers;cus=r.custom;crs=r.customR;render()}catch(e){}}
+(function(){let n=localStorage.getItem("tr_name");if(!n){n=(prompt("Wie heißt du? (Der Name erscheint bei deinen Antworten)")||"Spieler").trim().slice(0,20)||"Spieler";localStorage.setItem("tr_name",n)}uid=n;if(API.indexOf("https://")===0&&!KEY){KEY=(prompt("Geheimwort des Spiels? (bekommst du von der Person, die es eingerichtet hat)")||"").trim();if(KEY)localStorage.setItem("tr_key",KEY)}})();
+if(SYNC){db={collection:col=>({doc:id=>({
+  set:async d=>{store(col,id,d);await post({op:"set",col,id,data:d});pull()},
+  delete:async()=>{store(col,id,null);await post({op:"del",col,id});pull()}})})};
+ pull();setInterval(pull,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
+else{$("h1").textContent="🌌 Tiefenrausch & Höhenflug (lokal)";msg="Kein Speicher verbunden: Es wird nur lokal gespielt."}
+render();
+</script></body></html>
